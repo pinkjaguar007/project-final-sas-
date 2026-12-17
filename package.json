@@ -1,4 +1,12 @@
 {
+  "name": "project-final-sas-",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Railway ticket manager (console app) - JS final project",
+  "main": "project-final-sas.js",
+  "scripts": {
+    "start": "node project-final-sas.js"
+  },
   "dependencies": {
     "prompt-sync": "^4.2.0"
   }

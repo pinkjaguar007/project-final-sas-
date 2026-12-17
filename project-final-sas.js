@@ -592,6 +592,8 @@ function Buyaticket() {
                     }
                 }
 
+                let seatNumber;
+
                 if (reused !== -1) {
 
                     //found one a cnaceled seat reuse it
@@ -687,6 +689,11 @@ function Buyaticket() {
 function Showtickets() {
 
 
+    if (tickets.length === 0) {
+        console.log("No tickets available.")
+        return;
+    }
+
     // here we loop through the tickets array to display all the tickets with their infos
     for (let i = 0; i < tickets.length; i++) {
         console.log("ID :" + tickets[i].id);
@@ -698,7 +705,7 @@ function Showtickets() {
         console.log("departure :" + tickets[i].departure);
         console.log("departureTime :" + tickets[i].departureTime);
         console.log("arrivalTime :" + tickets[i].arrivalTime);
-
+        console.log("-----------------------------");
     }
 
 
@@ -769,28 +776,25 @@ function Cancelaticket() {
 
 function Searchforaticket() {
 
-    function Searchforaticket() {
+    // here we ask the user to enter the ticket name to search for it in the tickets array
 
-        // here we ask the user to enter the ticket name to search for it in the tickets array
+    let name = prompt("enter the ticket name to search for it ")
+    name = name.toLowerCase()
+    let found = false;
 
-        let name = prompt("enter the ticket name to search for it ")
-        name = name.toLowerCase()
-        let found = false;
+    for (let i = 0; i < tickets.length; i++) {
 
-        for (let i = 0; i < tickets.length; i++) {
+        // here we loop through the tickets array to find the ticket by name and display its id if found
 
-            // here we loop through the tickets array to find the ticket by name and display its id if found
+        if (tickets[i].name.toLowerCase() === name.toLowerCase()) {
+            console.log("ticket found")
+            console.log(tickets[i].id)
+            found = true;
+        }// here we compare if the name of the ticket exist in the tickets array
+    }
 
-            if (tickets[i].name.toLowerCase() === name.toLowerCase()) {
-                console.log("ticket found")
-                console.log(tickets[i].id)
-                found = true;
-            }// here we compare if the name of the ticket exist in the tickets array
-        }
-
-        if (!found) {
-            console.log("ticket not found")
-        }
+    if (!found) {
+        console.log("ticket not found")
     }
 }
 
