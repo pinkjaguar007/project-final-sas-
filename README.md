@@ -26,6 +26,20 @@ Or directly:
 node project-final-sas.js
 ```
 
+## Sample output
+
+With the 20 sample tickets, option **8. Statistics** prints:
+
+```text
+Total number of tickets: 20
+Total revenue: 1640 DH
+Best-selling trip:
+Safi -> Youssoufia
+4 tickets sold
+```
+
+Choosing `0` prints `good bye!` and exits the loop.
+
 ## Notes
 
 - The 20 trips and 20 tickets are sample data defined at the top of `project-final-sas.js`.
